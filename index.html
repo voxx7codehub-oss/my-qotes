@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Peace & Dark Truth</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital@1&family=Nosifer&family=Orbitron:wght@500&display=swap');
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  height:100vh;
+  overflow:hidden;
+  transition:1.2s ease-in-out;
+}
+
+/* 🌤️ PEACE MODE */
+body.light{
+  background:
+    radial-gradient(circle at top,#ffeaa7,#dfe6e9);
+  color:#2d3436;
+  font-family:'Playfair Display',serif;
+}
+
+/* 🌑 DARK MODE */
+body.dark{
+  background:
+    radial-gradient(circle at center,#0a0000,#000);
+  color:#ff1a1a;
+  font-family:'Orbitron',sans-serif;
+}
+
+/* TOP BAR */
+.top-bar{
+  position:fixed;
+  width:100%;
+  padding:18px 25px;
+  display:flex;
+  justify-content:space-between;
+  z-index:1000;
+}
+
+.page-name{
+  font-size:22px;
+  letter-spacing:2px;
+}
+
+/* GLITCH TITLE */
+body.dark .page-name{
+  font-family:'Nosifer',cursive;
+  animation:glitch 1.4s infinite;
+}
+
+@keyframes glitch{
+  0%,100%{text-shadow:2px 0 red;}
+  50%{text-shadow:-2px 0 crimson;}
+}
+
+/* BUTTONS */
+button{
+  padding:10px 22px;
+  border:none;
+  border-radius:40px;
+  cursor:pointer;
+  margin-left:8px;
+}
+
+body.light button{
+  background:#2d3436;
+  color:white;
+}
+
+body.dark button{
+  background:black;
+  color:red;
+  box-shadow:0 0 20px red;
+}
+
+/* CENTER */
+.center{
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding-top:70px;
+}
+
+/* QUOTE BOX */
+.quote-box{
+  max-width:550px;
+  padding:40px;
+  border-radius:25px;
+  text-align:center;
+  backdrop-filter:blur(18px);
+  transition:1s;
+}
+
+/* PEACE BOX */
+body.light .quote-box{
+  background:rgba(255,255,255,0.6);
+  box-shadow:0 0 40px rgba(0,0,0,0.2);
+  animation:breath 6s infinite;
+}
+
+@keyframes breath{
+  0%,100%{transform:scale(1);}
+  50%{transform:scale(1.02);}
+}
+
+/* DARK BOX */
+body.dark .quote-box{
+  background:rgba(0,0,0,0.75);
+  box-shadow:0 0 80px red;
+  animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+  0%,100%{box-shadow:0 0 60px red;}
+  50%{box-shadow:0 0 120px crimson;}
+}
+
+/* TEXT */
+.quote{
+  font-size:22px;
+  line-height:1.8;
+  letter-spacing:1px;
+}
+</style>
+</head>
+
+<body class="light">
+
+<!-- TOP -->
+<div class="top-bar">
+  <div class="page-name" id="pageName">Peaceful Side</div>
+  <div>
+    <button onclick="toggleMode()">SWITCH</button>
+    <button onclick="toggleMusic()">🎵</button>
+  </div>
+</div>
+
+<!-- CENTER -->
+<div class="center">
+  <div class="quote-box">
+    <div class="quote" id="quoteText"></div>
+  </div>
+</div>
+
+<!-- MUSIC -->
+<audio id="peaceMusic" loop>
+  <source src="peace.mpeg">
+</audio>
+<audio id="darkMusic" loop>
+  <source src="dark.mpeg">
+</audio>
+
+<script>
+const peaceQuotes=[
+  "Peace feels quiet, but it listens.",
+  "Stillness hides the deepest storms.",
+  "Calm is sometimes just denial.",
+  "Peace whispers, it never screams.","Peace begins when the mind becomes quiet.",
+
+"A calm heart sees clearly.",
+
+"Peace is choosing calm over chaos.",
+
+"Silence is the language of peace.",
+
+"Let go, and peace will stay.",
+
+"Peace grows where patience lives.",
+
+"Stillness heals the soul.",
+
+"Peace is strength, not weakness.",
+
+"Calm thoughts create peaceful days.",
+
+"Peace starts within, not outside.",
+
+"A peaceful mind is true wealth.",
+
+"Release the noise, keep the calm.",
+
+"Peace comes when expectations fade.",
+
+"Quiet moments hold deep peace.",
+
+"Peace is the art of letting be.",
+
+"Choose peace, even when it’s hard.",
+
+"Calm is power under control.",
+
+"Peace flows through acceptance.",
+
+"A gentle mind lives freely.",
+
+"Peace is balance, not escape.",
+
+"Peace arrives when comparison ends.",
+
+"Soft thoughts create strong peace.",
+
+"Inner calm is outer strength.",
+
+"Peace needs no explanation.",
+
+"Let peace guide your steps.",
+
+"Peace is a daily choice.",
+
+"Calm waters reflect clearly.",
+
+"Peace lives in mindful breaths.",
+
+"Peace begins with one deep breath.",
+
+"A quiet soul shines brightest.","Peace begins within the mind.",
+
+"A calm heart sees truth.",
+
+"Silence carries deep peace.",
+
+"Peace is choosing calm over chaos.",
+
+"Stillness heals what noise breaks.",
+
+"Peace grows through patience.",
+
+"Let go, peace follows.",
+
+"A peaceful mind is strength.",
+
+"Calm thoughts shape gentle lives.",
+
+"Peace lives in acceptance.",
+
+"Quiet moments hold great power.",
+
+"Peace is balance, not escape.",
+
+"Soft minds create strong peace.",
+
+"Peace arrives when comparison ends.",
+
+"Calm is power under control.",
+
+"Peace starts with one breath.",
+
+"Stillness is not emptiness.",
+
+"Peace is a daily choice.",
+
+"Release control, find peace.",
+
+"Peace needs no explanation.",
+
+"A quiet soul shines brighter.",
+
+"Peace flows through understanding.",
+
+"Calm hearts heal faster.",
+
+"Peace is gentle strength.",
+
+"Let peace guide your path.",
+
+"Peace lives between thoughts.",
+
+"Calm is clarity.",
+
+"Peace comes from within.",
+
+"Peace softens the world.",
+
+"Silence protects the soul.",
+
+"Peace is freedom inside.",
+
+"Still minds create clarity.",
+
+"Peace begins when noise ends.",
+
+"Calm is a superpower.",
+
+"Peace is quiet courage.",
+
+"Peace rests in patience.",
+
+"A peaceful mind rests well.",
+
+"Peace grows in stillness.",
+
+"Peace is mindful living.",
+
+"Choose peace, always.",
+];
+
+const darkQuotes=[
+  "Everyone breaks. Some hide it better.",
+  "Silence is the loudest scream.",
+  "Not all wounds bleed.",
+  "The smile is the mask.","Sometimes the darkest paths lead to the brightest truths.",
+
+"Pain teaches what happiness never can.",
+
+"Not all scars are visible; some are etched in the soul.",
+
+"The world doesn’t owe you peace.",
+
+"People leave, and life goes on.",
+
+"The louder the mask, the deeper the wound.",
+
+"Darkness isn’t always evil; it often reveals truth.",
+
+"Fear is the mirror of your weaknesses.",
+
+"Life rarely gives answers; it only gives lessons.",
+
+"Loneliness is the price of clarity.",
+
+"Hope is fragile, and reality is cruel.",
+
+"The ones who hurt you teach you who you are.",
+
+"Happiness is temporary; pain is eternal.",
+
+"Truth is heavier than lies; few can bear it.",
+
+"People pretend, life punishes.",
+
+"Even the sun hides behind clouds.",
+
+"Trust is earned in silence, lost in noise.",
+
+"The world breaks everyone differently.",
+
+"Your demons define more than your angels.",
+
+"Darkness isn’t empty; it’s full of lessons.",
+
+"Not all monsters live under the bed; some wear smiles.",
+
+"Time heals nothing; it only teaches acceptance.",
+
+"Your shadow is closer than anyone else.",
+
+"Pain is honesty in disguise.",
+
+"Some wounds never heal; they teach survival.",
+
+"The deeper the wound, the stronger the armor.",
+
+"Happiness is a mask, sorrow is real.",
+
+"The truth often arrives alone and uninvited.",
+
+"Life whispers lies to lull you asleep.",
+
+"The darkest nights reveal hidden stars.",
+
+"People change when it benefits them, not you.",
+
+"Everything breaks eventually, including trust.",
+
+"Even angels have secrets.",
+
+"Your mind can be your greatest enemy.",
+
+"Hurt is a teacher no one wants.",
+
+"Hope is a trick the universe plays.",
+
+"Pain is the currency of growth.",
+
+"Some truths are too heavy to speak.",
+
+"The world runs on selfishness disguised as kindness.",
+
+"Darkness teaches what light hides.",
+
+"Not all smiles are genuine; some hide blood.",
+
+"Life is a storm disguised as calm.",
+
+"Happiness is borrowed; sorrow is owned.",
+
+"Even shadows fear the dark.",
+
+"People forget, but pain remembers.",
+
+"The mirror never lies, only your mind does.",
+
+"Trust cautiously; betrayal is everywhere.",
+
+"The night listens better than any friend.",
+
+"Every soul carries a secret wound.",
+
+"Pain doesn’t ask permission to exist."
+,
+"Some truths are meant to destroy you.",
+
+"The strongest hearts bleed quietly.",
+
+"Life is cruel, and honesty is rarer than gold.",
+
+"People love illusions, not reality.",
+
+"Even silence can scream in the dark.",
+
+"Fear hides in familiar faces.",
+
+"Some battles are meant to be fought alone.",
+
+"The world teaches harsh lessons in subtle ways.",
+
+"Even smiles can be weapons.",
+
+"Truth is heavy, and few carry it without breaking.",
+];
+
+const pageName=document.getElementById("pageName");
+const quoteText=document.getElementById("quoteText");
+const peaceMusic=document.getElementById("peaceMusic");
+const darkMusic=document.getElementById("darkMusic");
+
+let dark=false;
+let musicOn=false;
+
+function random(arr){
+  return arr[Math.floor(Math.random()*arr.length)];
+}
+
+function fadeIn(a){
+  a.volume=0;
+  a.play();
+  let v=0;
+  let f=setInterval(()=>{
+    if(v<0.6){v+=0.02;a.volume=v;}
+    else clearInterval(f);
+  },100);
+}
+
+function fadeOut(a){
+  let v=a.volume;
+  let f=setInterval(()=>{
+    if(v>0){v-=0.02;a.volume=v;}
+    else{a.pause();clearInterval(f);}
+  },100);
+}
+
+function toggleMode(){
+  dark=!dark;
+  if(dark){
+    document.body.className="dark";
+    pageName.innerText="DARK TRUTH";
+    quoteText.innerText=random(darkQuotes);
+    if(musicOn){fadeOut(peaceMusic);fadeIn(darkMusic);}
+  }else{
+    document.body.className="light";
+    pageName.innerText="Peaceful Side";
+    quoteText.innerText=random(peaceQuotes);
+    if(musicOn){fadeOut(darkMusic);fadeIn(peaceMusic);}
+  }
+}
+
+function toggleMusic(){
+  musicOn=!musicOn;
+  if(musicOn){
+    dark?fadeIn(darkMusic):fadeIn(peaceMusic);
+  }else{
+    fadeOut(peaceMusic);fadeOut(darkMusic);
+  }
+}
+
+function populateQuotes(){
+  quoteBox.innerHTML=""; // clear old buttons
+  const quotes = dark ? darkQuotes : peaceQuotes;
+  quotes.forEach(q=>{
+    const btn = document.createElement("button");
+    btn.innerText=q;
+    btn.className="quote-btn";
+    btn.onclick = ()=>{
+      // On click, replace with a new random quote (not the same)
+      let newQuote;
+      do { newQuote=random(quotes); } while(newQuote===btn.innerText && quotes.length>1);
+      btn.innerText = newQuote;
+    };
+    quoteBox.appendChild(btn);
+  });
+}
+
+quoteText.innerText=random(peaceQuotes);
+</script>
+
+</body>
+</html>
